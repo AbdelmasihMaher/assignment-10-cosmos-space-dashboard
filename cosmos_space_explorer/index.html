@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1428" />
+  <title>COSMOS | Space Explorer Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Cosmos home">
+      <span class="brand-icon">✦</span><span><b>COSMOS</b><small>Space Dashboard</small></span>
+    </a>
+    <nav>
+      <button class="nav-link active" data-section="today"><span>▣</span>Today in Space</button>
+      <button class="nav-link" data-section="launches"><span>🚀</span>Launches</button>
+      <button class="nav-link" data-section="planets"><span>◉</span>Planets</button>
+    </nav>
+    <div class="profile">
+      <div class="avatar">✦</div><div><b>Space Explorer</b><small>explorer@cosmos.space</small></div><span class="dots">⋮</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><h1>Space Explorer Dashboard</h1><p>Real-time space data from NASA &amp; SpaceDevs</p></div>
+      <div class="top-stats"><span class="live"><i></i> Live Data</span><span>🌍 <b>8</b> Planets</span><span>🚀 <b id="launch-count">—</b> Launches</span></div>
+    </header>
+
+    <section id="today" class="section active-section">
+      <div class="section-heading"><div><h2>Today in Space</h2><p>Astronomy Picture of the Day</p></div>
+        <div class="date-tools"><input type="date" id="apod-date"><button class="primary small" id="load-apod">Load</button><button class="secondary small" id="today-btn">Today</button></div>
+      </div>
+      <div class="today-layout">
+        <article class="panel apod-panel">
+          <div id="apod-media" class="apod-media"><div class="loader"></div><span>Loading today's image...</span></div>
+          <div class="apod-caption"><h3 id="apod-title">Loading...</h3><p id="apod-explanation">Please wait while NASA data is loaded.</p></div>
+          <a id="apod-full" class="full-button" href="#" target="_blank" rel="noreferrer">⛶ View Full Resolution</a>
+        </article>
+        <aside class="right-stack">
+          <article class="panel info-panel"><h3>✦ Picture Details</h3><div class="detail-row"><span>Date</span><b id="apod-detail-date">—</b></div><div class="detail-row"><span>Media Type</span><b id="apod-type">—</b></div><div class="detail-row"><span>Credit</span><b id="apod-credit">NASA APOD</b></div><p class="api-note" id="apod-status"></p></article>
+          <article class="panel info-panel"><h3>☄ About this image</h3><p class="muted">A new astronomy image and its explanation are published daily by NASA. Select another date to explore the archive.</p></article>
+        </aside>
+      </div>
+    </section>
+
+    <section id="launches" class="section">
+      <div class="section-heading"><div><h2>Upcoming Launches</h2><p>Real-time tracking of the next missions to space</p></div><button class="secondary small" id="refresh-launches">↻ Refresh</button></div>
+      <div id="featured-launch" class="featured panel"><div class="loader"></div><span>Loading featured launch...</span></div>
+      <div class="list-heading"><h3>All Upcoming Launches</h3><span id="launch-status" class="muted">Loading launch schedule…</span></div>
+      <div id="launch-grid" class="launch-grid"></div>
+    </section>
+
+    <section id="planets" class="section">
+      <div class="section-heading"><div><h2>Explore Our Solar System</h2><p>Discover the planets, moons, and celestial bodies in our cosmic neighborhood</p></div><button class="secondary small" id="planet-refresh">↻ Refresh</button></div>
+      <div id="planet-strip" class="planet-strip"></div>
+      <div class="planet-layout">
+        <div>
+          <article id="planet-feature" class="panel planet-feature"></article>
+          <div class="planet-stats" id="planet-stats"></div>
+        </div>
+        <aside class="right-stack">
+          <article class="panel info-panel"><h3>♧ Discovery Info</h3><div id="discovery-info"></div></article>
+          <article class="panel info-panel"><h3>💡 Quick Facts</h3><div id="quick-facts"></div></article>
+          <article class="panel info-panel"><h3>☄ Orbital Characteristics</h3><div id="orbital-facts"></div></article>
+          <button id="planet-learn" class="primary learn-button">▣ Learn More</button>
+        </aside>
+      </div>
+      <article class="panel comparison-panel"><div class="list-heading"><div><h3>Planet Comparison</h3><p class="muted">Compare the eight planets at a glance</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Planet</th><th>Distance (AU)</th><th>Diameter (km)</th><th>Mass (Earth=1)</th><th>Orbital Period</th><th>Moons</th><th>Type</th></tr></thead><tbody id="planet-table"></tbody></table></div>
+      </article>
+      <p class="api-note" id="planet-status">Planet facts are loaded from Solar System OpenData when an API token is configured. Basic reference values are shown until then.</p>
+    </section>
+    <footer>© 2026 COSMOS Space Dashboard <span>Made for curious explorers ✦</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal panel"><button class="modal-close" id="modal-close">×</button><div id="modal-content"></div></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
